@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide shortcuts</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p id="status" role="status">Click a shortcut to change it.</p>
+  <ul id="actions"></ul>
+
+  <h2>Sticker</h2>
+  <div id="preview"><b></b> Your text</div>
+  <label>Bold prefix <input data-set="prefix" type="text" maxlength="30"></label>
+  <label>Fill colour <input data-set="color" class="hex" type="text" maxlength="7"></label>
+  <label>Text colour <input data-set="textColor" class="hex" type="text" maxlength="7"></label>
+  <label>Font size (pt) <input data-set="fontSize" type="number" min="6" max="60" step="any"></label>
+  <label>Width (cm) <input data-set="width" type="number" min="1" max="30" step="any"></label>
+  <label>Distance from edge (cm) <input data-set="margin" type="number" min="0" max="10" step="any"></label>
+
+  <h2>Match size and set gap</h2>
+  <label>Gap (cm) <input data-set="gap" type="number" min="0" max="20" step="any"></label>
+  <label>New size <select data-set="sizeMode">
+    <option value="reference">Same as first object</option>
+    <option value="fill">Fill current space</option>
+  </select></label>
+  <label class="check"><input data-set="align" type="checkbox"> Line objects up with the first one</label>
+  <p class="note">The first object is the leftmost in a row, or the top one in a column.</p>
+
+  <h2>Swap</h2>
+  <label>Swap by <select data-set="swapBy">
+    <option value="corner">Top left corner</option>
+    <option value="centre">Centre</option>
+  </select></label>
+
+  <button id="reset" type="button">Reset everything</button>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

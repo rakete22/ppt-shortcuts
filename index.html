@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide shortcuts setup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="setup">
+  <h1>Slide shortcuts setup</h1>
+  <p id="msg">Download the add-in file. It is already filled in with this page's address.</p>
+  <button class="main" id="get" type="button">Download manifest.xml</button>
+  <h2>Add it to PowerPoint</h2>
+  <ol>
+    <li>In PowerPoint, go to <b>Home &gt; Add-ins</b> and open <b>More Add-ins</b> or <b>Advanced</b>.</li>
+    <li>Choose <b>My Add-ins</b>, then <b>Upload My Add-in</b>, and pick manifest.xml.</li>
+    <li>Click the new <b>Slide shortcuts</b> button on the Home tab once.</li>
+    <li>Click on a slide and press Ctrl+Shift+O.</li>
+  </ol>
+  <p>If PowerPoint asks which action a shortcut should run, choose the one marked Slide Shortcuts.</p>
+</main>
+<script>
+const base = new URL(".", location.href).href;
+const ok = location.protocol === "https:" || location.hostname === "localhost";
+const button = document.getElementById("get");
+if (!ok) {
+  button.disabled = true; button.style.opacity = .4;
+  document.getElementById("msg").textContent = "This page has to be opened from its https web address, not from a folder. Follow README.txt first.";
+}
+button.onclick = async () => {
+  try {
+    const r = await fetch("manifest.template.xml");
+    if (!r.ok) throw new Error(r.status);
+    const xml = (await r.text()).replaceAll("{{BASE}}", base.replaceAll("&", "&amp;"));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([xml], { type: "text/xml" }));
+    a.download = "manifest.xml";
+    a.click();
+  } catch (e) {
+    document.getElementById("msg").textContent = "manifest.template.xml is missing. Upload all the files from the zip and reload.";
+  }
+};
+</script>
+</body>
+</html>

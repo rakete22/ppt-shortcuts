@@ -1,0 +1,27 @@
+:root { --ink:#242424; --soft:#5c5c5c; --line:#d1d1d1; --bg:#fff; --hover:#f3f3f3; --accent:#17752a; --bad:#b10e1c; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 "Segoe UI",system-ui,sans-serif; }
+main { padding:12px 16px 24px; }
+button, input, select { font:inherit; color:inherit; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+#status { position:sticky; top:0; margin:0 -16px 8px; padding:8px 16px; background:var(--hover); border-left:3px solid var(--accent); }
+#status.bad { border-color:var(--bad); color:var(--bad); }
+ul { list-style:none; margin:0; padding:0; }
+li { display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding:4px 0; }
+.run { flex:1; text-align:left; background:none; border:0; border-radius:4px; padding:7px 6px; margin-left:-6px; cursor:pointer; }
+.run:hover, .key:hover, #reset:hover { background:var(--hover); }
+.key { flex:none; min-width:112px; padding:4px 8px; background:var(--bg); border:1px solid var(--line); border-radius:4px; font-size:13px; cursor:pointer; }
+.key.rec { border-color:var(--accent); color:var(--accent); }
+h2 { font-size:15px; font-weight:600; margin:24px 0 8px; }
+#preview { display:inline-block; max-width:100%; min-width:150px; padding:5px 10px; border-radius:6px; margin-bottom:8px; overflow-wrap:anywhere; }
+label { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 0; }
+label input:not([type=checkbox]), label select { width:128px; flex:none; padding:4px 6px; border:1px solid #8a8a8a; border-radius:4px; background:var(--bg); }
+label select { width:168px; }
+.check { justify-content:flex-start; gap:8px; }
+.note { margin:4px 0 0; color:var(--soft); font-size:13px; }
+#reset { margin-top:24px; padding:6px 12px; background:var(--bg); border:1px solid var(--line); border-radius:4px; cursor:pointer; }
+.setup { max-width:640px; margin:0 auto; padding:32px 20px 64px; font-size:16px; }
+.setup h1 { font-size:26px; font-weight:600; margin:0 0 8px; }
+.setup h2 { font-size:18px; }
+.setup ol { padding-left:22px; } .setup ol li { display:list-item; border:0; }
+.setup .main { display:inline-block; margin:12px 0; padding:10px 16px; background:var(--accent); color:#fff; border:0; border-radius:4px; cursor:pointer; }

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>1f08537a-a798-4aa2-b19f-c04745f64366</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>RK</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Slide Shortcuts"/>
+  <Description DefaultValue="Custom keyboard shortcuts for stickers, layering, swapping and sizing objects."/>
+  <IconUrl DefaultValue="{{BASE}}icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{BASE}}icon-64.png"/>
+  <SupportUrl DefaultValue="{{BASE}}index.html"/>
+  <Hosts><Host Name="Presentation"/></Hosts>
+  <DefaultSettings><SourceLocation DefaultValue="{{BASE}}taskpane.html"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <Runtimes><Runtime resid="Pane.Url" lifetime="long"/></Runtimes>
+        <DesktopFormFactor>
+          <FunctionFile resid="Pane.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="ShortcutsGroup">
+                <Label resid="Label"/>
+                <Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon>
+                <Control xsi:type="Button" id="PaneButton">
+                  <Label resid="Label"/>
+                  <Supertip><Title resid="Label"/><Description resid="Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>ShortcutsPane</TaskpaneId><SourceLocation resid="Pane.Url"/></Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon16" DefaultValue="{{BASE}}icon-16.png"/>
+        <bt:Image id="Icon32" DefaultValue="{{BASE}}icon-32.png"/>
+        <bt:Image id="Icon80" DefaultValue="{{BASE}}icon-80.png"/>
+      </bt:Images>
+      <bt:Urls><bt:Url id="Pane.Url" DefaultValue="{{BASE}}taskpane.html"/></bt:Urls>
+      <bt:ShortStrings><bt:String id="Label" DefaultValue="Slide shortcuts"/></bt:ShortStrings>
+      <bt:LongStrings><bt:String id="Tip" DefaultValue="Change your shortcuts and sticker settings."/></bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+  <ExtendedOverrides Url="{{BASE}}shortcuts.json"></ExtendedOverrides>
+</OfficeApp>

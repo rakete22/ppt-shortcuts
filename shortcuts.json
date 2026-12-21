@@ -1,0 +1,16 @@
+{
+  "actions": [
+    { "id": "InsertSticker", "type": "ExecuteFunction", "name": "Insert sticker" },
+    { "id": "BringToFront", "type": "ExecuteFunction", "name": "Bring to front" },
+    { "id": "SendToBack", "type": "ExecuteFunction", "name": "Send to back" },
+    { "id": "SwapPositions", "type": "ExecuteFunction", "name": "Swap two objects" },
+    { "id": "MatchSize", "type": "ExecuteFunction", "name": "Match size and set gap" }
+  ],
+  "shortcuts": [
+    { "action": "InsertSticker", "key": { "default": "Ctrl+Shift+O" } },
+    { "action": "BringToFront", "key": { "default": "Ctrl+Shift+9" } },
+    { "action": "SendToBack", "key": { "default": "Ctrl+Shift+-" } },
+    { "action": "SwapPositions", "key": { "default": "Ctrl+Shift+8" } },
+    { "action": "MatchSize", "key": { "default": "Ctrl+Shift+7" } }
+  ]
+}
